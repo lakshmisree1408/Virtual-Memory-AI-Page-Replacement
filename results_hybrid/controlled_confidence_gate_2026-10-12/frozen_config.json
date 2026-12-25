@@ -1,0 +1,25 @@
+{
+  "policy": "GRU-LRU Hybrid",
+  "design": "normalized GRU margin AND GRU-victim recency percentile; otherwise LRU",
+  "predeclared_margin_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "predeclared_recency_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "selected_margin_threshold": 0.1,
+  "selected_recency_threshold": 0.0,
+  "selection": "minimum summed validation fault rate; ties: worst faults, latency",
+  "validation_scope": "source steps 700001-850000, cold state per workload/frame",
+  "test_scope": "source steps 850001-1000000, one run after freeze",
+  "original_gru_sha256": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe",
+  "causal_inputs_only": true,
+  "opt_used_online": false
+}

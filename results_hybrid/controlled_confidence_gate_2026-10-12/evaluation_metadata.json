@@ -1,0 +1,56 @@
+{
+  "validation_seconds": 791.1525001250001,
+  "config": {
+    "policy": "GRU-LRU Hybrid",
+    "design": "normalized GRU margin AND GRU-victim recency percentile; otherwise LRU",
+    "predeclared_margin_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "predeclared_recency_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "selected_margin_threshold": 0.1,
+    "selected_recency_threshold": 0.0,
+    "selection": "minimum summed validation fault rate; ties: worst faults, latency",
+    "validation_scope": "source steps 700001-850000, cold state per workload/frame",
+    "test_scope": "source steps 850001-1000000, one run after freeze",
+    "original_gru_sha256": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe",
+    "causal_inputs_only": true,
+    "opt_used_online": false,
+    "frozen_config_sha256": "361b83f6829531ab8ddb4a271c699cfad9c6308c1e85892c223b76fdb0927308"
+  },
+  "acceptance": {
+    "aggregate_improved": true,
+    "large_frame_improvement_percent": 19.6251261084267,
+    "large_frame_at_least_2_percent": true,
+    "small_frame_max_regression_percent": 1.9207505974685037,
+    "small_frame_no_more_than_1_percent": false,
+    "gcc_aggregate_improved": true,
+    "swim_aggregate_improved": true,
+    "latency_increase_percent": 8.85044378305231,
+    "latency_within_20_percent": true,
+    "protected_unchanged": true,
+    "meets_measured_acceptance_criteria": false
+  },
+  "protected_before": {
+    "models/gru_reuse.pt": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe",
+    "models/gru_reuse_v2.pt": "0b04ba9bf1fc98445d59b05280e6fac2f26334772e4c147f7a58128484066617",
+    "dataset/gcc.trace": "7d2a87f2a12b3f6aae1e6164ae31e8dbe44f3e508e23e4be65f2723afb31fcb7",
+    "dataset/swim.trace": "1202a223f9c6cf0f6499ab46212915573976adb9870857ce9f68301344a27a86",
+    "results/phase2/ai_comparison.csv": "2fb93cbd02ff00e897f7fc2f1e91001fe05fed14c1b55595ea462baba4e0aeb5"
+  },
+  "protected_after": {
+    "models/gru_reuse.pt": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe",
+    "models/gru_reuse_v2.pt": "0b04ba9bf1fc98445d59b05280e6fac2f26334772e4c147f7a58128484066617",
+    "dataset/gcc.trace": "7d2a87f2a12b3f6aae1e6164ae31e8dbe44f3e508e23e4be65f2723afb31fcb7",
+    "dataset/swim.trace": "1202a223f9c6cf0f6499ab46212915573976adb9870857ce9f68301344a27a86",
+    "results/phase2/ai_comparison.csv": "2fb93cbd02ff00e897f7fc2f1e91001fe05fed14c1b55595ea462baba4e0aeb5"
+  }
+}
