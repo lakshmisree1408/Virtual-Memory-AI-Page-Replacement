@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+.streamlit/secrets.toml
+*.trace
+*.npz
+dataset/processed/
+*.sqlite3*
+*.log
+.DS_Store
+reports/
+backups/
