@@ -1,0 +1,11 @@
+{
+  "scope": "Final 150000 references of each workload; cold history and cache",
+  "source_steps": "850001 through 1000000 inclusive",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm64",
+  "torch_threads": 1,
+  "latency_definition": "CPU microseconds per full-cache-miss eviction batch: feature construction, forward pass, distance conversion, argmax; excludes per-access history updates. Ten dummy forward warmups excluded.",
+  "forward_definition": "CPU model encode/score, exponentiation, and conversion to Python values; no CUDA/MPS",
+  "timing_note": "Single local run; system load affects latency. Per-candidate figure amortizes each batch, not a separate prediction call.",
+  "checkpoint_sha256": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe"
+}

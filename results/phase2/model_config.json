@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "selected_epoch": 8,
+  "epochs": 12,
+  "learning_rate": 0.002,
+  "batch_size": 256,
+  "sequence_length": 16,
+  "window": 64,
+  "embedding_buckets": 8192,
+  "embedding_dim": 12,
+  "gru_hidden_size": 32,
+  "gru_layers": 1,
+  "head_hidden_size": 48,
+  "prediction_horizon": 100000,
+  "event_features": [
+    "recency_before_access",
+    "cumulative_frequency",
+    "recent_window_frequency",
+    "previous_reuse_distance_before_access",
+    "is_write",
+    "seen_before"
+  ],
+  "query_features": [
+    "current_recency",
+    "cumulative_frequency",
+    "recent_window_frequency",
+    "last_completed_reuse_distance",
+    "last_operation_is_write",
+    "seen",
+    "is_resident"
+  ],
+  "parameter_count": 105841,
+  "selection": "minimum combined GCC/SWIM validation censored Smooth L1 loss",
+  "metric_units": "reference steps; MAE/RMSE evaluated only on uncensored observed targets",
+  "torch_version": "2.8.0",
+  "numpy_version": "2.0.2"
+}

@@ -1,0 +1,22 @@
+{
+  "baseline_files_unchanged": 23,
+  "traces": {
+    "GCC": {
+      "access_feature_rows_verified": 1000000,
+      "full_trace_target_rows_verified": 1000000,
+      "all_sequence_and_candidate_inputs_match_causal_history": true
+    },
+    "SWIM": {
+      "access_feature_rows_verified": 1000000,
+      "full_trace_target_rows_verified": 1000000,
+      "all_sequence_and_candidate_inputs_match_causal_history": true
+    }
+  },
+  "model_input_allowlist": [
+    "sequence_ids",
+    "sequence_features",
+    "candidate_ids",
+    "candidate_features"
+  ],
+  "future_target_features_present": false
+}
