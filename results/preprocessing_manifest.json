@@ -1,0 +1,119 @@
+{
+  "page_size_bytes": 4096,
+  "frame_counts": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "evaluation_scope": "Entire original trace, in order; empty cache at start of each run",
+  "lfu_variant": "Cumulative counts across entire run, retained across eviction; LRU tie-break",
+  "rate_units": "Fractions in [0, 1]; displayed percentages in Markdown report",
+  "gru_implemented": false,
+  "traces": [
+    {
+      "trace": "GCC",
+      "total_memory_accesses": 1000000,
+      "read_accesses": 892816,
+      "write_accesses": 107184,
+      "unique_memory_addresses": 37697,
+      "unique_pages": 2852,
+      "page_size_bytes": 4096,
+      "source_sha256": "7d2a87f2a12b3f6aae1e6164ae31e8dbe44f3e508e23e4be65f2723afb31fcb7",
+      "processed_sha256": "9c4e83b6b80fa85014f311f716b14375d8778824779ff5f688078546f2524194",
+      "first_records": [
+        {
+          "step": 1,
+          "address": "0x0041f7a0",
+          "address_decimal": 4323232,
+          "page_number": 1055,
+          "operation": "R"
+        },
+        {
+          "step": 2,
+          "address": "0x13f5e2c0",
+          "address_decimal": 334881472,
+          "page_number": 81758,
+          "operation": "R"
+        },
+        {
+          "step": 3,
+          "address": "0x05e78900",
+          "address_decimal": 99059968,
+          "page_number": 24184,
+          "operation": "R"
+        },
+        {
+          "step": 4,
+          "address": "0x004758a0",
+          "address_decimal": 4675744,
+          "page_number": 1141,
+          "operation": "R"
+        },
+        {
+          "step": 5,
+          "address": "0x31348900",
+          "address_decimal": 825526528,
+          "page_number": 201544,
+          "operation": "W"
+        }
+      ],
+      "format": "8 hexadecimal address digits, ASCII space, R/W, LF newline",
+      "step_numbering": "1-based; source order preserved",
+      "csv_address_encoding": "0x-prefixed hexadecimal; address_decimal also provided"
+    },
+    {
+      "trace": "SWIM",
+      "total_memory_accesses": 1000000,
+      "read_accesses": 932830,
+      "write_accesses": 67170,
+      "unique_memory_addresses": 93694,
+      "unique_pages": 2543,
+      "page_size_bytes": 4096,
+      "source_sha256": "1202a223f9c6cf0f6499ab46212915573976adb9870857ce9f68301344a27a86",
+      "processed_sha256": "68ce02f62f332f1a8fc4d0794500870fc6e1d874f97afcbebc346b83ee8f2657",
+      "first_records": [
+        {
+          "step": 1,
+          "address": "0x190a7c20",
+          "address_decimal": 420117536,
+          "page_number": 102567,
+          "operation": "R"
+        },
+        {
+          "step": 2,
+          "address": "0x3856bbe0",
+          "address_decimal": 945208288,
+          "page_number": 230763,
+          "operation": "W"
+        },
+        {
+          "step": 3,
+          "address": "0x190afc20",
+          "address_decimal": 420150304,
+          "page_number": 102575,
+          "operation": "R"
+        },
+        {
+          "step": 4,
+          "address": "0x15216f00",
+          "address_decimal": 354512640,
+          "page_number": 86550,
+          "operation": "R"
+        },
+        {
+          "step": 5,
+          "address": "0x190a7c20",
+          "address_decimal": 420117536,
+          "page_number": 102567,
+          "operation": "R"
+        }
+      ],
+      "format": "8 hexadecimal address digits, ASCII space, R/W, LF newline",
+      "step_numbering": "1-based; source order preserved",
+      "csv_address_encoding": "0x-prefixed hexadecimal; address_decimal also provided"
+    }
+  ],
+  "elapsed_seconds": 14.654
+}
