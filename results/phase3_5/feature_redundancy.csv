@@ -1,0 +1,10 @@
+workload,relationship_type,feature_a,feature_b,relationship,verified,evidence_count
+GCC,exact_deterministic_transform,candidate_working_set_membership_window_64,candidate_recent_window_frequency,working_set_membership == 1(recent_window_frequency > 0),True,20000
+GCC,constant_in_sample,candidate_seen,,single observed value,True,20000
+SWIM,exact_deterministic_transform,candidate_working_set_membership_window_64,candidate_recent_window_frequency,working_set_membership == 1(recent_window_frequency > 0),True,20000
+SWIM,constant_in_sample,candidate_seen,,single observed value,True,20000
+SYNTHETIC_BOUNDARY,boundary_test,candidate_working_set_membership_window_64,candidate_recent_window_frequency,first_access: recent=0.060206; working=1,True,1
+SYNTHETIC_BOUNDARY,boundary_test,candidate_working_set_membership_window_64,candidate_recent_window_frequency,repeated_access: recent=0.095424; working=1,True,1
+SYNTHETIC_BOUNDARY,boundary_test,candidate_working_set_membership_window_64,candidate_recent_window_frequency,window_boundary_before_expiry: recent=0.060206; working=1,True,1
+SYNTHETIC_BOUNDARY,boundary_test,candidate_working_set_membership_window_64,candidate_recent_window_frequency,page_leaves_window: recent=0.000000; working=0,True,1
+SYNTHETIC_BOUNDARY,boundary_test,candidate_working_set_membership_window_64,candidate_recent_window_frequency,alternating_pattern: recent=0.303703; working=1,True,1

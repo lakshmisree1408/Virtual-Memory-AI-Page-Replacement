@@ -1,0 +1,17 @@
+feature,pearson_with_target_log,spearman_with_target_log,constant
+event_recency_before_access,0.159651986515,0.167885011667,False
+event_cumulative_frequency,-0.166032415883,-0.175551815039,False
+event_recent_window_frequency,-0.17010724859,-0.19428395891,False
+event_previous_reuse_distance_before_access,0.161429694501,0.170795312066,False
+event_is_write,0.0625640247173,0.0790576828375,False
+event_seen_before,-0.0145830793923,-0.0126996051501,False
+event_mean_historical_completed_reuse_interval,0.188116685763,0.181783841359,False
+candidate_current_recency,0.618344200133,0.597298380698,False
+candidate_cumulative_frequency,-0.715261980141,-0.718535829834,False
+candidate_recent_window_frequency,-0.714147568528,-0.768580592741,False
+candidate_last_completed_reuse_distance,0.667460156754,0.684250403584,False
+candidate_last_operation_is_write,0.184420745316,0.218232392431,False
+candidate_seen,0,0,True
+candidate_is_resident,-0.0397534792388,-0.062434222347,False
+candidate_mean_historical_completed_reuse_interval,0.742633405248,0.732616403679,False
+candidate_working_set_membership_window_64,-0.492017355278,-0.450986032193,False

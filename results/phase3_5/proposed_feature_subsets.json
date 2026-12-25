@@ -1,0 +1,32 @@
+[
+  {
+    "compatibility": "Requires a new input dimension/checkpoint; cannot load E0-E3 weights.",
+    "excluded": [
+      "candidate_working_set_membership_window_64",
+      "candidate_seen"
+    ],
+    "expected_computational_effect": "Two fewer candidate scalars; marginal tensor/feature-construction reduction.",
+    "identifier": "F1_LEAN_HISTORY_PROPOSAL",
+    "included": [
+      "event_recency_before_access",
+      "event_cumulative_frequency",
+      "event_recent_window_frequency",
+      "event_previous_reuse_distance_before_access",
+      "event_is_write",
+      "event_seen_before",
+      "event_mean_historical_completed_reuse_interval",
+      "candidate_current_recency",
+      "candidate_cumulative_frequency",
+      "candidate_recent_window_frequency",
+      "candidate_last_completed_reuse_distance",
+      "candidate_last_operation_is_write",
+      "candidate_is_resident",
+      "candidate_mean_historical_completed_reuse_interval"
+    ],
+    "novelty_note": "Not presented as a proven improvement or a renamed E1 configuration.",
+    "potential_information_loss": "candidate_seen is constant in sampled training queries but may encode a defensive invariant in other integrations; removal requires compatibility review.",
+    "reason": "Remove one exact transform and one constant-in-training-query scalar while preserving mean reuse and all nonconstant baseline signals.",
+    "required_validation": "Train from scratch on train split, select only on validation, and keep held-out test sealed.",
+    "status": "proposal_only_no_training"
+  }
+]
