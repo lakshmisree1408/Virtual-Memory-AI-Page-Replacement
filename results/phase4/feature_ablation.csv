@@ -1,0 +1,5 @@
+configuration,label,split,gcc_faults,swim_faults,aggregate_faults,change_vs_e0,change_vs_e0_percent
+E0,Original,validation,95631,116897,212528,0,0.0
+E1,Mean Reuse,validation,91275,107394,198669,-13859,-6.521023112248739
+E2,Working Set,validation,93133,119202,212335,-193,-0.09081156365278928
+E3,Combined,validation,91158,107176,198334,-14194,-6.6786494014906275

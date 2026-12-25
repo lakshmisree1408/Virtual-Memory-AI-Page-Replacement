@@ -1,0 +1,42 @@
+{
+  "schema": "phase4.selection.v1",
+  "split": "validation",
+  "selected_candidate": "E3",
+  "selected_checkpoint_sha256": "f018cb41a6bc4c2120337e648b36593855f32b23b0e80388748a5b01dd18fea3",
+  "rule": {
+    "aggregate_faults_below_e0": true,
+    "minimum_wins_out_of_10": 6,
+    "maximum_individual_regression_fraction": 0.01,
+    "tie_break": "lowest aggregate validation faults"
+  },
+  "decisions": [
+    {
+      "configuration": "E1",
+      "aggregate_faults": 198669,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -13859,
+      "wins": 10,
+      "max_regression_fraction": -0.014653308945793149,
+      "eligible": true
+    },
+    {
+      "configuration": "E2",
+      "aggregate_faults": 212335,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -193,
+      "wins": 6,
+      "max_regression_fraction": 0.4597069597069597,
+      "eligible": false
+    },
+    {
+      "configuration": "E3",
+      "aggregate_faults": 198334,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -14194,
+      "wins": 10,
+      "max_regression_fraction": -0.025212005320917857,
+      "eligible": true
+    }
+  ],
+  "frozen_before_test": true
+}

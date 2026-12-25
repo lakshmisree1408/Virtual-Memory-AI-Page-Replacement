@@ -1,0 +1,17 @@
+{
+  "E1": {
+    "path": "models/phase4/gru_e1.pt",
+    "sha256": "38236728784b5c6db9daa9546dbc8c3895a5fc261623f5a9e12415e10d26b3bf",
+    "size_bytes": 428602
+  },
+  "E2": {
+    "path": "models/phase4/gru_e2.pt",
+    "sha256": "f368ed0d3c2594c085ff600671f00aa8c1d844119023291f944f1573be632887",
+    "size_bytes": 428154
+  },
+  "E3": {
+    "path": "models/phase4/gru_e3.pt",
+    "sha256": "f018cb41a6bc4c2120337e648b36593855f32b23b0e80388748a5b01dd18fea3",
+    "size_bytes": 428794
+  }
+}

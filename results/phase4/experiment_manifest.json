@@ -1,0 +1,102 @@
+{
+  "schema": "phase4.experiment.v1",
+  "status": "COMPLETE",
+  "created_date": "2026-10-30",
+  "feature_schema": "phase3.features.v1",
+  "baseline": "E0 frozen Original GRU",
+  "candidates": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "seed": 42,
+  "epochs": 12,
+  "device": "cpu",
+  "chronological_splits": {
+    "train": [
+      1,
+      700000
+    ],
+    "validation": [
+      700001,
+      850000
+    ],
+    "test": [
+      850001,
+      1000000
+    ]
+  },
+  "test_partition_read_during_build": false,
+  "selection_rule_frozen_before_training": {
+    "aggregate_faults_below_e0": true,
+    "minimum_wins_out_of_10": 6,
+    "maximum_individual_regression_fraction": 0.01,
+    "tie_break": "lowest aggregate validation faults"
+  },
+  "held_out_gate": "Evaluate one frozen candidate only if the validation selection rule identifies an eligible candidate.",
+  "validation_seconds": 158.01886579199999,
+  "selected_candidate": "E3",
+  "selection_decisions": [
+    {
+      "configuration": "E1",
+      "aggregate_faults": 198669,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -13859,
+      "wins": 10,
+      "max_regression_fraction": -0.014653308945793149,
+      "eligible": true
+    },
+    {
+      "configuration": "E2",
+      "aggregate_faults": 212335,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -193,
+      "wins": 6,
+      "max_regression_fraction": 0.4597069597069597,
+      "eligible": false
+    },
+    {
+      "configuration": "E3",
+      "aggregate_faults": 198334,
+      "e0_aggregate_faults": 212528,
+      "change_vs_e0": -14194,
+      "wins": 10,
+      "max_regression_fraction": -0.025212005320917857,
+      "eligible": true
+    }
+  ],
+  "held_out_gate_satisfied": true,
+  "selected_checkpoint_sha256": "f018cb41a6bc4c2120337e648b36593855f32b23b0e80388748a5b01dd18fea3",
+  "held_out_evaluated": true,
+  "held_out_selected_candidate": "E3",
+  "held_out_seconds": 81.258485417,
+  "tests": {
+    "discovered": 102,
+    "passed": 102,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validation_reproducibility": "PASS: 40/40 fault counts identical",
+  "protected_hashes_after": {
+    "models/gru_reuse.pt": "89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe",
+    "models/gru_reuse_v2.pt": "0b04ba9bf1fc98445d59b05280e6fac2f26334772e4c147f7a58128484066617",
+    "dataset/gcc.trace": "7d2a87f2a12b3f6aae1e6164ae31e8dbe44f3e508e23e4be65f2723afb31fcb7",
+    "dataset/swim.trace": "1202a223f9c6cf0f6499ab46212915573976adb9870857ce9f68301344a27a86",
+    "dataset/processed/gcc_pages.csv": "9c4e83b6b80fa85014f311f716b14375d8778824779ff5f688078546f2524194",
+    "dataset/processed/swim_pages.csv": "68ce02f62f332f1a8fc4d0794500870fc6e1d874f97afcbebc346b83ee8f2657",
+    "results/phase2/ai_comparison.csv": "2fb93cbd02ff00e897f7fc2f1e91001fe05fed14c1b55595ea462baba4e0aeb5",
+    "src/phase3/config.py": "88c76751af3f12f5735a3e1212557a7f9bc64d2a2d136e3b33448d477c865d9f",
+    "src/phase3/features.py": "1dcca84c4ca653510b919414d663fef7b2bfb08c358ec6cffb7f09b3da4a12af",
+    "agents/workflow_engine.py": "4bdf90536e3522778f95963390f692ab1c146ae8f2ee5a0f88c904e7b67bbe7a",
+    "agents/workflow_store.py": "2f12fe10fc03e88b6c80e33c6a87b249667b0f5293e81d0a29eb42d5f78cfb2c"
+  },
+  "protected_hashes_match_before": true,
+  "report": "reports/phase4/STAGE4_GRU_FEATURE_EXPERIMENTS.md",
+  "limitations": [
+    "single seed",
+    "CPU-only timing",
+    "system memory unavailable without psutil",
+    "E3 regressed on SWIM-4",
+    "E3 inference latency increased"
+  ]
+}
