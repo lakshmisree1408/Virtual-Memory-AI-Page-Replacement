@@ -1,0 +1,11 @@
+Model:
+models/gru_reuse.pt
+
+Baseline label:
+Original GRU
+
+SHA-256:
+89a29a6c58c530e8026b97f92b7119030f8ccded440c224fe1e3786a3dd854fe
+
+Purpose:
+This checksum identifies the exact original GRU model used for the baseline experiments.

@@ -1,0 +1,51 @@
+{
+  "project_name": "Interactive Virtual Memory & AI-Based Page Replacement Analysis Simulator",
+  "baseline_label": "Original GRU",
+  "datasets": ["GCC", "SWIM"],
+  "trace_paths": ["dataset/gcc.trace", "dataset/swim.trace"],
+  "processed_paths": ["dataset/processed/gcc_pages.csv", "dataset/processed/swim_pages.csv"],
+  "page_size_bytes": 4096,
+  "tested_frame_counts": [4, 8, 16, 32, 64],
+  "algorithms": ["FIFO", "LRU", "LFU", "OPT", "GRU-AI"],
+  "original_gru_model": "models/gru_reuse.pt",
+  "gru_architecture": {
+    "embedding_buckets": 8192,
+    "embedding_dim": 12,
+    "gru_hidden_size": 32,
+    "gru_layers": 1,
+    "head": "51 -> 48 -> 1 with ReLU/Softplus",
+    "parameter_count": 105841
+  },
+  "input_features": {
+    "event_features": ["recency_before_access", "cumulative_frequency", "recent_window_frequency", "previous_reuse_distance_before_access", "is_write", "seen_before"],
+    "query_features": ["current_recency", "cumulative_frequency", "recent_window_frequency", "last_completed_reuse_distance", "last_operation_is_write", "seen", "is_resident"]
+  },
+  "sequence_length": 16,
+  "recent_window": 64,
+  "prediction_horizon": 100000,
+  "training_configuration": {
+    "seed": 42,
+    "epochs": 12,
+    "selected_epoch": 8,
+    "learning_rate": 0.002,
+    "batch_size": 256,
+    "split": "70/15/15 chronological per workload",
+    "selection": "minimum combined GCC/SWIM validation censored Smooth L1 loss"
+  },
+  "verified_result_files": [
+    "results/baseline_comparison.csv",
+    "results/phase2/ai_comparison.csv",
+    "results/phase2/ai_improvement_latency.csv",
+    "results/phase2/training_metrics.csv",
+    "results/phase2/prediction_metrics.csv",
+    "results/phase2_5/experiment_comparison.csv"
+  ],
+  "implementation_paths": {
+    "fifo_lru_lfu_opt": "src/policies.py",
+    "gru_ai": "src/phase2/policy.py",
+    "gru_model": "src/phase2/model.py",
+    "features": "src/phase2/features.py",
+    "streamlit": "app/streamlit_app.py"
+  },
+  "not_verified": ["Hugging Face dataset provenance in the current runtime snapshot"]
+}
